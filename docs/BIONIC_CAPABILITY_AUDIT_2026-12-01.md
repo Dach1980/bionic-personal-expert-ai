@@ -223,3 +223,7 @@ FAIL. Operator supplied raw UI tool request/response. call_mcp_app ID zX5CFtMZIh
 ## BIONIC-STREAM-02 — initial web log marker count
 
 Оператор сообщил результат агрегированного поиска в логах web pod за 30 минут: 1 ERROR; других маркеров из заданного фильтра не выведено. Kubernetes Defaulted container bionic-gpt — информационное сообщение выбора контейнера. Счётчик отражает совпадения текста, а не подтверждённое количество исключений. Причина SSE interruption ещё не установлена. Следующий шаг: явно выбрать контейнер bionic-gpt, получить timestamp и ограниченный префикс ERROR-строки, перед передачей исключить документные данные, токены и пароли. При отсутствии совпадения из-за скользящего временного окна расширить окно только для целевой ошибки. Не перезапускать компоненты, не менять код/модель/настройки.
+
+### BIONIC-STREAM-02 — error identified
+
+Оператор подтвердил строку web log 2026-12-02T02:58:45.885866Z ERROR tool_runtime::tool_dispatcher: Tool execution failed: MCP server is not connected to this conversation. Ошибка согласуется с STRUCT-06 call_mcp_app rejection; точная причинная связь с последующим SSE network error не установлена. Scoped positive: отказ MCP зарегистрирован сервером. Следующий STREAM-03: read-only nginx logs за 60m, агрегированные маркеры upstream timeout/closure/reset и HTTP 401/403/499/500/502/503/504; затем при необходимости OAuth2 proxy и сопоставление timestamps. Не выводить URI, документы или секреты. Код, модель, конфигурация и база не изменены.
