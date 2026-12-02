@@ -227,3 +227,7 @@ FAIL. Operator supplied raw UI tool request/response. call_mcp_app ID zX5CFtMZIh
 ### BIONIC-STREAM-02 — error identified
 
 Оператор подтвердил строку web log 2026-12-02T02:58:45.885866Z ERROR tool_runtime::tool_dispatcher: Tool execution failed: MCP server is not connected to this conversation. Ошибка согласуется с STRUCT-06 call_mcp_app rejection; точная причинная связь с последующим SSE network error не установлена. Scoped positive: отказ MCP зарегистрирован сервером. Следующий STREAM-03: read-only nginx logs за 60m, агрегированные маркеры upstream timeout/closure/reset и HTTP 401/403/499/500/502/503/504; затем при необходимости OAuth2 proxy и сопоставление timestamps. Не выводить URI, документы или секреты. Код, модель, конфигурация и база не изменены.
+
+## BIONIC-STREAM-03 — Nginx timeout markers
+
+Оператор сообщил результат агрегированного поиска в nginx logs за 60m: 2 upstream timed out. Подтверждены два текстовых совпадения маркера тайм-аута; upstream service, request route, timeout phase и timestamps пока неизвестны. Причинная связь со STRUCT-03/06 Streaming failed не доказана. Следующий шаг: получить только соответствующие строки nginx logs с timestamps за тот же период, исключить секретные URL parameters, затем сопоставить с web error 2026-12-02T02:58:45.885866Z и конфигурацией конкретного location. Не увеличивать timeout вслепую, не перезапускать компоненты. Код, модель, конфигурация и база не изменены.
