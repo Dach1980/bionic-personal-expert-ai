@@ -136,3 +136,7 @@ FAIL достоверности и соблюдения ограничения �
 ## BIONIC-IMAGE-09 — LM Studio PNG preprocessing blocked
 
 Скриншот оператора: Vision доступен в UI, отправка PNG завершается Invalid image detected at index 0; VipsImage unable to write to C:\\Windows\\vips-1-2799771474.v; system error Permission denied. Ошибка возникает на стадии подготовки изображения; не доказан дефект модели или PNG. Статус vision inference NOT VERIFIED. Проверить Windows TEMP/TMP на уровнях Process/User/Machine и доступность временного каталога, затем при необходимости локально исправить окружение процесса LM Studio без повышения привилегий и изменения ACL Windows. Причина выбора C:\\Windows пока не установлена. Повторить PNG-тест после устранения блокера. Qwen3.5-9B и контекст 16384 сохраняются, исходники не менять.
+
+## BIONIC-IMAGE-09 — Windows TEMP diagnostics
+
+PASS для обычного процесса PowerShell: пользовательские TEMP/TMP указывают на AppData/Local/Temp, эффективный путь существует, GetTempFileName успешно создал временный файл. Системный TEMP C:\\Windows\\TEMP. Рабочая директория PowerShell C:\\Windows\\system32; это не доказывает рабочую директорию или окружение LM Studio. Причина выбора libvips каталога C:\\Windows пока не установлена. Следующий шаг: read-only определение пути исполняемого файла LM Studio, затем контролируемый перезапуск из пользовательского каталога с корректным окружением при необходимости. Не менять системные ACL, не повышать привилегии, не менять модель или исходники. Vision остаётся BLOCKED.
