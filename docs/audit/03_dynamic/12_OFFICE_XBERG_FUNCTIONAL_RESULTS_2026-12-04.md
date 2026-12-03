@@ -37,3 +37,14 @@ payload_correct: True
 DONE: isolated parser diagnostic
 ~~~
 PASS diagnostic, confirmed installed parser emits Starlette UploadFile that fails FastAPI UploadFile isinstance. This directly supports the previously inspected local common.py:55–65 defect (FastAPI class check followed by stringification), but deployed common.py implementation still needs exact verification; cannot yet attribute every 422 to this defect. P0 fix candidate: check Starlette base class (covers FastAPI subclass), verify upload bytes and absolute virtual path, regression for file-bearing operations. Independent second issue: _model_from_signature first annotation assumed Pydantic; not resolved by parser experiment. Do not patch deployed instance or repeat failed POSTs. Next one read-only deployed source + isolated _form_payload reproduction; then define regression based on actual payload. No new Office functional PASS.
+
+## Deployed adapter reproduction — 2026-12-04
+Operator executed the previously supplied isolated Python -B diagnostic via kubectl exec -i office-tools-6c6795cbcb-69q25, context k3d-k3d-bionic, namespace bionic-gpt, timeout20. Imported actual server.common._form_payload; SyntheticRequest.form returns Starlette FormData with UploadFile(io.BytesIO(b"synthetic audit"), filename="probe.txt"), unique TemporaryDirectory. No HTTP POST, no production changes. Actual inspect.getsource confirms deployed function uses isinstance(value, UploadFile), writes target bytes and maps /filename only on true; else _json_or_value(str(value)). Actual:
+~~~text
+mapped_type: str
+absolute_virtual_path: False
+uploaded_file_exists: False
+bytes_correct: False
+DONE: isolated adapter diagnostic
+~~~
+Diagnostic PASS, defect FAIL reproduced on deployed adapter. Together with installed parser diagnostic (FastAPI0.141.1/Starlette1.6.0), confirms shared multipart upload mapping failure, explains semantic path errors in four direct calls. Exact identity of deployed global UploadFile can be checked with _form_payload.__globals__ if needed; no claim this alone explains every HTTP422. P0 F06: use Starlette UploadFile base type, preserve byte content, absolute virtual path, validate safe filenames and multi-file collisions, separately verify signature dispatch. Proposed isolated regression must check parser object, source bytes, mapped path, malformed filename, independent multipart fields, no output substitution. No code patch/deployment authorized under research mandate. Next inspect signature dispatch on actual relevant functions in independent process, or proceed to separately authorized remediation; do not rerun failed functional suite unchanged. Xberg blocked pending actual contract.
