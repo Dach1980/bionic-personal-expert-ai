@@ -64,3 +64,6 @@ All prior 40 Office, 16 Excel, 9 CAD, T01–T17 preserved. No production changes
 ## Задание 07 — deployed schema inventory, 2026-12-04
 - [x] [10 Service runtime batch](03_dynamic/10_SERVICE_RUNTIME_BATCH_RESULTS_2026-12-04.md), commit c1a8ab25bdeaf03a7beeb53848df0ebc7b50213b: operator pods/exec yes, service ports Office8080/Xberg8000/CAD8080; actual deployed Office schema 40/40 names, exit0. No functional POST/inference; prior individual statuses unchanged.
 - [ ] Actual nested schema, upstream isolation, explicit consent for synthetic nonpersistent calls; CAD E1-B separately gated. All 16 Excel models, 9 CAD tools and T01–T17 preserved.
+
+### AUDIT07_SCHEMA — 2026-12-04
+- [x] 53 deployed model classes emitted, exit0; [report 10](03_dynamic/10_SERVICE_RUNTIME_BATCH_RESULTS_2026-12-04.md), commit 490c540e055326ad932ff10343afbc990aba1f3c. All 16 Excel edit discriminators and 14 PowerPoint edit discriminators confirmed by annotations. Distinct from 13 top-level PPTX operations. Nested BulletContent/TableContent/TwoColumnContent, required/default semantics and filter enum values still pending; Word model filter emitted none. No functional POST, inference or DB writes. All historical operation statuses unchanged.
