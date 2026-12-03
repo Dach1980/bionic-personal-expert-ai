@@ -1,0 +1,24 @@
+# 12 — Office/Xberg functional results, 2026-12-04
+
+Task 09, explicit owner consent for nonpersistent synthetic POSTs. Operator executed AUDIT09 in known WSL context k3d-k3d-bionic, namespace bionic-gpt, office-tools-6c6795cbcb-69q25, imageID suffix sha256:631c26b1ae7d7964f62c0cd5783d7bcff5d5a921cb3350e7d137799e23e3cb42 verified OFFICE_IMAGE_MATCH=yes. Direct service (loopback :8080 within pod), not Bionic E2E. Script used kubectl exec -i pod -- python -B -, timeout240, urllib multipart, no redirects/proxy, request/response limit2MiB, timeout20, actual deployed OpenAPI required fields/binary format. In-memory synthetic files only. Operator output batch_exit=0, DONE no DB writes/inference/deletion; exit0 does not mean functional success.
+
+## Actual calls
+| Operation | Exact synthetic request | Observed | Functional status |
+|---|---|---|---|
+| presentations/create_deck | directory=/audit, file_name=audit09.pptx, slides title + title_only, Cyrillic titles/subtitle, notes, other fields null, metadata null | HTTP200, 34815 bytes, filename attachment audit09.pptx, MIME application/octet-stream, .518s | PASS genuine PPTX CRC, XML, two titles in order; PARTIAL MIME; notes not verified |
+| presentations/read_completedeck | file_path binary audit09.pptx | HTTP422 | FAIL |
+| presentations/read_individualslide | same binary, slide_index=0 | HTTP422 | FAIL |
+| presentations/edit_slides | same binary, operations update_slide_title index0 title Инженерный аудит V2, metadata null | HTTP422 | FAIL; discriminator not accepted independently |
+| spreadsheets/list_tabs_in_spreadsheet | file_path binary audit09.xlsx | HTTP422 | FAIL |
+| spreadsheets/read_tab | same binary, tab_index0, A1:C4, include_formulas true, max_rows10,max_cols10 | HTTP200 JSON result File path must start with /, .015s | FAIL |
+| spreadsheets/edit_spreadsheet | same binary; set_cell D2=7, set_column_width B20, set_row_height row1=24, freeze_panes A2, set_number_format B2:B3 0.00 | HTTP200 JSON 40 bytes same error, .029s; binary validation BadZipFile | FAIL; 5 discriminators not functionally evaluated |
+| spreadsheets/read_csv | binary audit09.csv, UTF-8 comma header row_limit10 | HTTP200 same JSON error, .014s | FAIL |
+| documents/read_document_content | binary audit09.docx, page_index0 | HTTP200 same JSON error, .035s | FAIL |
+
+PPTX SHA256 b28b3b38e0a04f4b208659075c42cbdd487e46d7dead78698d26c161cf1bb7ba. XML texts slide1 Инженерный аудит / Синтетический документ; slide2 Проверка К1 и К2. ZIP testzip None and ppt/presentation.xml present. Notes and visual rendering not verified; not claim table creation. Actual generic MIME despite correct attachment filename. JSON error response SHA256 371782276fe8329bd2c3cfae2239e60d333480927fec017badd571c360eb432e, application/json, 40 bytes, null filename, same four calls. BadZipFile is auditor attempting to parse JSON as XLSX, not corrupt XLSX emitted. 9 direct functional POSTs: 1 creation PASS with MIME PARTIAL, 8 semantic/HTTP FAIL; no additional operation PASS. Synthetic XLSX rows ID/Length/OK, A24.5 true, B37.2 false, C blank true; CSV ID,Length/A24.5/B37.2/C blank; DOCX two paragraphs Инженерный документ К1, Длина 24.5 м. No working data.
+
+## Xberg
+GET doc-engine:8000/openapi.json revealed POST /extract requestBody content multipart/form-data empty schema; no confirmed deployed binary field contract or nonpersistence. POST correctly BLOCKED, no extraction PASS. Existing Bionic spec suggests files but cannot resolve actual live schema alone.
+
+## Shared defect hypothesis and next step
+All file-bearing calls failed at direct service layer, so known Bionic alias issue is not the only possible defect. Local adapter server/common.py _form_payload uses isinstance(value, UploadFile) imported from fastapi, but actual Starlette parser may return starlette.datastructures.UploadFile, leading to stringification instead of saving/upload mapping. Hypothesis only pending deployed type evidence; also _model_from_signature assumes first annotation is Pydantic, known historical str.model_validate. 422 body not captured this run, do not attribute every error to same root. Capture only read-only source/import identity and isolated in-memory parser type test; no repeated failed POSTs or source changes. Other 31 top-level operations retain prior statuses, 16 Excel and 14 PPTX edit models not individually passed; all file-dependent tests gated pending resolution. CAD/RAG/LLM/PEA E1-B separately gated. No changes to working settings, DB, containers or model.
