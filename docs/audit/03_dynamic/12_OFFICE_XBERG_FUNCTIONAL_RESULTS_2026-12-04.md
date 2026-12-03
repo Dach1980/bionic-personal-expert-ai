@@ -22,3 +22,18 @@ GET doc-engine:8000/openapi.json revealed POST /extract requestBody content mult
 
 ## Shared defect hypothesis and next step
 All file-bearing calls failed at direct service layer, so known Bionic alias issue is not the only possible defect. Local adapter server/common.py _form_payload uses isinstance(value, UploadFile) imported from fastapi, but actual Starlette parser may return starlette.datastructures.UploadFile, leading to stringification instead of saving/upload mapping. Hypothesis only pending deployed type evidence; also _model_from_signature assumes first annotation is Pydantic, known historical str.model_validate. 422 body not captured this run, do not attribute every error to same root. Capture only read-only source/import identity and isolated in-memory parser type test; no repeated failed POSTs or source changes. Other 31 top-level operations retain prior statuses, 16 Excel and 14 PPTX edit models not individually passed; all file-dependent tests gated pending resolution. CAD/RAG/LLM/PEA E1-B separately gated. No changes to working settings, DB, containers or model.
+
+## Multipart parser diagnostic — 2026-12-04
+Operator executed isolated Python -B subprocess in office-tools-6c6795cbcb-69q25 via kubectl exec -i, known context k3d-k3d-bionic, namespace bionic-gpt. Synthetic multipart file audit09.txt, bytes "synthetic audit"; no service POST, no DB/inference/config changes. Actual output:
+~~~text
+fastapi_version: 0.141.1
+starlette_version: 1.6.0
+starlette_object_is_fastapi_upload: False
+multipart_type: starlette.datastructures UploadFile
+is_fastapi_upload: False
+is_starlette_upload: True
+filename_correct: True
+payload_correct: True
+DONE: isolated parser diagnostic
+~~~
+PASS diagnostic, confirmed installed parser emits Starlette UploadFile that fails FastAPI UploadFile isinstance. This directly supports the previously inspected local common.py:55–65 defect (FastAPI class check followed by stringification), but deployed common.py implementation still needs exact verification; cannot yet attribute every 422 to this defect. P0 fix candidate: check Starlette base class (covers FastAPI subclass), verify upload bytes and absolute virtual path, regression for file-bearing operations. Independent second issue: _model_from_signature first annotation assumed Pydantic; not resolved by parser experiment. Do not patch deployed instance or repeat failed POSTs. Next one read-only deployed source + isolated _form_payload reproduction; then define regression based on actual payload. No new Office functional PASS.
