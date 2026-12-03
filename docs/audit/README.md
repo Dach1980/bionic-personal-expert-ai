@@ -60,3 +60,7 @@ HTTP 8000=200, 30000=302 (без авторизации); WSL/Docker/K8s и LM e
 - [x] [11 OCR Quality Gate](03_dynamic/11_OCR_QUALITY_GATE_EXPERIMENT_2026-12-04.md), commit 06d3e2d72913a5cc405bbab512db5a118d75555d: 3 synthetic PNG, 48 cells, baseline36/48 exact → gate42/48; blank FP6/6→0/6, FN0/42; numeric24/24, Cyrillic4/9. Actual 42 OCR calls instead of 48, refined field validator flags six errors (in-sample). PARTIAL overall, no PEA runtime PASS. Previous sync blocker superseded for report 11 only.
 - [ ] Report 10 awaits operator consent and authorized service schema/source inventory, nonpersistent synthetic requests after verified contracts; no service functional results yet. CAD creation/RAG/LLM/PEA E1-B separate isolated consent. No port-forward, credentials, production writes or inference.
 All prior 40 Office, 16 Excel, 9 CAD, T01–T17 preserved. No production changes; independent temporary fixtures only.
+
+## Задание 07 — deployed schema inventory, 2026-12-04
+- [x] [10 Service runtime batch](03_dynamic/10_SERVICE_RUNTIME_BATCH_RESULTS_2026-12-04.md), commit c1a8ab25bdeaf03a7beeb53848df0ebc7b50213b: operator pods/exec yes, service ports Office8080/Xberg8000/CAD8080; actual deployed Office schema 40/40 names, exit0. No functional POST/inference; prior individual statuses unchanged.
+- [ ] Actual nested schema, upstream isolation, explicit consent for synthetic nonpersistent calls; CAD E1-B separately gated. All 16 Excel models, 9 CAD tools and T01–T17 preserved.
