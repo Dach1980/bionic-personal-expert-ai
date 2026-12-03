@@ -189,3 +189,6 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 
 ### Task 09 — multipart diagnostic
 - [x] [Report 12](03_dynamic/12_OFFICE_XBERG_FUNCTIONAL_RESULTS_2026-12-04.md), commit 47347f969a3454cee5332718073c84e69fd878b0: FastAPI0.141.1/Starlette1.6.0 installed; actual multipart object Starlette UploadFile, isinstance FastAPI=False, Starlette=True, filename/payload correct. Diagnostic PASS; local adapter class-check defect supported, deployed adapter exact implementation/reproduction pending. No new functional Office PASS. P0 upload mapping + separate signature validation regression; no fixes until approved.
+
+### Task 09 — deployed adapter reproduction
+- [x] [Report 12](03_dynamic/12_OFFICE_XBERG_FUNCTIONAL_RESULTS_2026-12-04.md), commit d71364c33e0e0126ae40f0a114e4a2a8227a2fc0: deployed _form_payload reproduced Starlette upload mapping failure: mapped str, absolute path False, file exists False, correct bytes False. Shared P0 F06 proven; four semantic path errors explained, separate 422 signature issue pending. Diagnostic PASS, functional defect FAIL. No patch or deployment, all historical statuses retained.
