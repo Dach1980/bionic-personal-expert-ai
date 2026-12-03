@@ -177,3 +177,9 @@ All prior 40 Office, 16 Excel, 9 CAD, T01–T17 preserved. No production changes
 - [ ] add_hyperlink — CODE/NT
 - [ ] format_table_cell — CODE/NT
 All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
+
+## Задание 09 — 2026-12-04
+- [x] Владелец явно согласовал единый пакет непостоянных синтетических POST Office Tools/Xberg через подтвержденный разрешенный интерфейс, временные тестовые файлы, без изменений рабочих БД, контейнеров и настроек. Повторное согласование каждого вызова не требуется. Не распространяется на destructive actions, CAD/RAG/PEA stateful, LLM inference или обход авторизации.
+- [ ] Прямой WSL агенту по-прежнему E_ACCESSDENIED (exit -1); требуется один операторский запуск функционального пакета с проверкой deployed identity/contract и безопасности. Report12 создается только по фактическому результату. Никаких новых Office/Xberg functional PASS в этой контрольной точке.
+- [ ] P0 OCR: frozen ink threshold FAIL production safety, [13 holdout](03_dynamic/13_OCR_HOLDOUT_VALIDATION_2026-12-04.md). Различать verified blank/uncertain/nonblank; adaptive contrast, deskew, grid separation, raw/locator preservation; независимый holdout с нулем ошибочно принятых пропусков критических значений. Не внедрять текущий порог, не повторять tuning в задании09.
+Все 40 Office,16 Excel,14 PPTX edit,9 CAD,T01–T17 и исторические статусы сохранены.
