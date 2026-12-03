@@ -67,3 +67,9 @@ All prior 40 Office, 16 Excel, 9 CAD, T01–T17 preserved. No production changes
 
 ### AUDIT07_SCHEMA — 2026-12-04
 - [x] 53 deployed model classes emitted, exit0; [report 10](03_dynamic/10_SERVICE_RUNTIME_BATCH_RESULTS_2026-12-04.md), commit 490c540e055326ad932ff10343afbc990aba1f3c. All 16 Excel edit discriminators and 14 PowerPoint edit discriminators confirmed by annotations. Distinct from 13 top-level PPTX operations. Nested BulletContent/TableContent/TwoColumnContent, required/default semantics and filter enum values still pending; Word model filter emitted none. No functional POST, inference or DB writes. All historical operation statuses unchanged.
+
+## Задание 08 — 2026-12-04
+- [x] [13 OCR holdout](03_dynamic/13_OCR_HOLDOUT_VALIDATION_2026-12-04.md), commit 8c83274f2f2db4e80c9b00bf271c9a3eb9eea666: 4 unseen synthetic fixtures 64 cells, exact48→49, numeric32→30/32, Cyrillic4/12, blank FP7→4/8, FN0→2/56; optional slope0.002 silently cleared and schema accepted. Frozen gate FAIL production safety, PARTIAL research, no tuning or PEA runtime PASS.
+- [ ] Report12 not created: no explicit functional POST consent in accessible conversation; no confirmed direct authorized nonpersistent runtime contract. Existing operator schema read allowed, not functional execution. Next single consent for scoped Office/Xberg read + synthetic requests when safe; CAD state/E1-B separately gated.
+14 PowerPoint edit models individually tracked in checklist.
+All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
