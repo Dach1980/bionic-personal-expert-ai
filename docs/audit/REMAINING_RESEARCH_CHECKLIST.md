@@ -126,3 +126,8 @@ T08–T11: CAD синтетическая модель, геометрия, ра
 - [ ] Выполнить независимые практические T08/T09/T11, условно T10/T12, только после согласования.
 - [ ] Создать 07_ENGINEERING_BATCH_E1_RESULTS_2026-12-04.md только при появлении фактических функциональных результатов.
 Текущий этап supersedes ожидаемый операторский вывод в исторических контрольных точках. Прямой доступ агента к WSL остается ограничен. Все 40 Office, 16 Excel, 9 CAD, T01–T17 сохраняются. Функциональных PASS новых нет; T15 BLOCKED, изоляция не доказана.
+
+## Контрольная точка задания 05 — 2026-12-04
+- [x] [E1-A фактические результаты](03_dynamic/07_ENGINEERING_BATCH_E1_RESULTS_2026-12-04.md), commit 3af21c4971dab2ea5c6f722796325a838d84550f: 72 selected pytest progress cases exit0; custom 5 scoped PASS/1 FAIL, OCR follow-up PARTIAL. Native PDF 3x4 table, V1/V2 110→160 only, total61.7, missing slope blank; PEA adapter text/source/hash PASS but no structured table fragment; PDF CIR bbox100x50pt, DXF1000x500mm/area0.5m² from bbox, JSON roundtrip PASS. Gridded OCR 0/7, clean 7/7 numeric, Cyrillic confusable.
+- [ ] Kreuzberg deployed extraction BLOCKED: no confirmed nonpersistent endpoint/consent; local module absent.
+- [ ] E1-B CAD, RAG, local LLM extraction/comparison, PEA integration BLOCKED pending isolated test state, authenticated schema and explicit consent. No new Bionic runtime PASS. No prior status erased, all 40 Office/16 Excel/9 CAD/T01–T17 retained. No changes to working code, container, DB, model or 45 PEA entries. Independent E1-A partial, not full T08/T09/T11 completion.
