@@ -100,3 +100,6 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 - [x] [Office remediation gate](05_integration/01_OFFICE_REMEDIATION_GATE_2026-12-04.md), 5a2167c6ef3a02a3fa3886d12f85818507e23da2: defect diagnosis frozen, remediation deferred, dependent operations BLOCKED.
 - [ ] Xberg operator batch: existing approved nonpersistent request, exact multipart field files confirmed from RAG client, two synthetic fixtures created; report14 pending actual extraction output. No new extraction PASS.
 - [ ] CAD authorized tools/list / E1-B isolated tenant, dataset/DB, authenticated session and explicit consent; RAG/Database/Dataset/Shell/MCP/LLM still gated. Prior 40 Office,16 Excel,14 PPTX,9 CAD,T01–T17 retained; no working changes.
+
+### Task 10 — Xberg actual extraction
+- [x] [14 Xberg results](03_dynamic/14_XBERG_EXTRACTION_RESULTS_2026-12-04.md), commit 4fcb79781cf6c4a7bd802af10453155a54b95476: direct native PDF HTTP200 .806s, 7/7 checked tokens, 12/12 structured cells incl blank slope, page1 bbox. Raster HTTP200 5.949s, 5/7 tokens (all numeric), Cyrillic IDs/headers incorrect, tables empty: PARTIAL/FAIL structure. Both exits0. Not Bionic E2E. RAG client consumes content only; preserve table/page provenance future improvement. Next bounded Xberg chunk test; CAD/RAG/MCP stateful isolation remains gated. No repeated Office diagnostics.
