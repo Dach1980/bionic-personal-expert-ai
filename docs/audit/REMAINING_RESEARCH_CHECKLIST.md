@@ -198,3 +198,9 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 
 ### Task 09 — deployed dispatcher confirmed
 - [x] [Report 12](03_dynamic/12_OFFICE_XBERG_FUNCTIONAL_RESULTS_2026-12-04.md), commit b14e0803d88e07ef9273bc4d1328bf69b76dbbef: deployed call_operation unconditionally calls model_validate for any non-None annotation; scalar str helper result confirmed earlier. P0 F06 two systemic defects proven; individual 422 attribution remains incomplete. Additional output selection files[-1] risk observed by source, not runtime proof. Stop repeated diagnosis; isolated remediation/regression requires separate approval. No code or working state changes; all previous coverage retained.
+
+## Задание 10 — 2026-12-04
+- [x] [15 independent agent/data results](03_dynamic/15_CAD_RAG_MCP_RESULTS_2026-12-04.md), e4bdedef10dd67e85b353dfa7adc5b5443cc1f63: 29 new pure ConstructDrawingAI pytest passed, exit0, QA/RFI/metrics/graph/descriptions/HTML evidence; total138 selected cases. No Bionic runtime PASS.
+- [x] [Office remediation gate](05_integration/01_OFFICE_REMEDIATION_GATE_2026-12-04.md), 5a2167c6ef3a02a3fa3886d12f85818507e23da2: defect diagnosis frozen, remediation deferred, dependent operations BLOCKED.
+- [ ] Xberg operator batch: existing approved nonpersistent request, exact multipart field files confirmed from RAG client, two synthetic fixtures created; report14 pending actual extraction output. No new extraction PASS.
+- [ ] CAD authorized tools/list / E1-B isolated tenant, dataset/DB, authenticated session and explicit consent; RAG/Database/Dataset/Shell/MCP/LLM still gated. Prior 40 Office,16 Excel,14 PPTX,9 CAD,T01–T17 retained; no working changes.
