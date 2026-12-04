@@ -91,3 +91,6 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 
 ### Task 09 — signature diagnostic
 - [x] [Report 12](03_dynamic/12_OFFICE_XBERG_FUNCTIONAL_RESULTS_2026-12-04.md), commit 7e0bc14ff5fde7989ebc77dcdcf22c1ddf59b45f: deployed UploadFile=fastapi.datastructures.UploadFile; _model_from_signature returns scalar str without model_validate, unlike BaseModel. P0 upload mismatch confirmed; scalar dispatch vulnerability confirmed at helper level, deployed call_operation/actual signature correlation pending. No functional retest or patch. All previous scope preserved.
+
+### Task 09 — deployed dispatcher confirmed
+- [x] [Report 12](03_dynamic/12_OFFICE_XBERG_FUNCTIONAL_RESULTS_2026-12-04.md), commit b14e0803d88e07ef9273bc4d1328bf69b76dbbef: deployed call_operation unconditionally calls model_validate for any non-None annotation; scalar str helper result confirmed earlier. P0 F06 two systemic defects proven; individual 422 attribution remains incomplete. Additional output selection files[-1] risk observed by source, not runtime proof. Stop repeated diagnosis; isolated remediation/regression requires separate approval. No code or working state changes; all previous coverage retained.
