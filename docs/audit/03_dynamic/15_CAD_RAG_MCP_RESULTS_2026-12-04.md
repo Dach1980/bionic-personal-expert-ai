@@ -1,0 +1,16 @@
+# 15 — Independent agent/data research (Task 10), 2026-12-04
+No repeated Office/OCR diagnostics. Actual new independent ConstructDrawingAI tests, not Bionic CAD/MCP/RAG runtime. Reviewed selected synthetic tests and deterministic QA/RFI implementation; no network or DB calls. Python existing ConstructDrawingAI .venv, -B, PYTHONDONTWRITEBYTECODE=1, PYTEST_DISABLE_PLUGIN_AUTOLOAD=1, unique TEMP, no pytest cache.
+~~~powershell
+$d='D:\Projects\ConstructDrawingAI'
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+$env:PYTHONPATH=$d
+$t=Join-Path $env:TEMP ("audit10-"+[guid]::NewGuid())
+New-Item -ItemType Directory $t | Out-Null
+& "$d\.venv\Scripts\python.exe" -B -m pytest -o addopts= -q -p no:cacheprovider --basetemp "$t\pytest" "$d\tests\test_agent.py" "$d\tests\test_eval_metrics.py" "$d\tests\test_graph_schema.py" "$d\tests\test_descriptions.py" "$d\tests\test_description_exports.py"
+~~~
+Actual summary 29 passed in 1.00s; exit0, wall1.7907461s. No skips/failures. New files not in prior 109 selected cases. Breakdown: agent 7 (counts, sheet scope, disciplines/sheets, panel listing, unresolved question, evidence-linked low-confidence/discrepancy RFI, clean no RFI); eval metrics13 (detection, count errors/exact, wall IoU, Chamfer, loop closure, OCR/dimensions, graph edge AP, QA/RFI metrics, registry, aggregate CI); graph schema3 (directed/undirected orientation, roundtrip); descriptions4 (source evidence, sheet inventory, rejects missing/ambiguous); exports2 (HTML sections/evidence, escaping synthetic untrusted source text). PASS synthetic assertions, no claim of LLM, actual engineering accuracy, RAG or Bionic E2E. Total 138 selected cases over tasks05/06/10 (72 progress count +37+29 explicit summaries).
+
+## Runtime admission
+CAD Craft 9 tool names static only, authorized runtime tools/list still NT/BLOCKED (no confirmed permitted app interface). No CAD drawing/session. RAG, Database, Dataset Analysis/Search, Shell Data Workbench, MCP and agentic LLM functionality BLOCKED for stateful tests: no verified isolated tenant/test dataset/DB, authorized caller or local-only inference proof. No new Bionic runtime PASS. Existing PEA interactive retrieval/vision/cron/SSE regressions not repeated. A single E1-B consent must identify already existing isolated test area and authorized interface; no account/tenant provisioning, production writes, inference without consent, or destructive operations. Read-only CAD tools/list permission may be granted separately; no bypass. T17 gated.
+Xberg client source at crates/rag-engine/src/kreuzberg_api.rs:61–75 confirms multipart binary part name files, file name and MIME; :14–27 accepts results envelope or array. New synthetic fixtures generated for operator: native PDF 566205 bytes SHA256 1c022797c0ff3ae3a1a4bfa890b6d23ba31ecd8732d1d78f7c065d0a7656e125; raster PDF 54219 bytes SHA256 12a81e1373cbf95a185c102be1574429e2539b5577cd1e5146122fc88f49f91c. TEMP xberg10-jbam7lag. Native embedded Arial Cyrillic 3x4 grid, raster 300dpi image-only counterpart, K1 160/24.5/0.008, K2 200/37.2/blank. No Xberg POST yet, report14 not created until actual operator output. Existing consent for nonpersistent Xberg requests remains. No working changes.
