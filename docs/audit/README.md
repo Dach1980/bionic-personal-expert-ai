@@ -103,3 +103,7 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 
 ### Task 10 — Xberg actual extraction
 - [x] [14 Xberg results](03_dynamic/14_XBERG_EXTRACTION_RESULTS_2026-12-04.md), commit 4fcb79781cf6c4a7bd802af10453155a54b95476: direct native PDF HTTP200 .806s, 7/7 checked tokens, 12/12 structured cells incl blank slope, page1 bbox. Raster HTTP200 5.949s, 5/7 tokens (all numeric), Cyrillic IDs/headers incorrect, tables empty: PARTIAL/FAIL structure. Both exits0. Not Bionic E2E. RAG client consumes content only; preserve table/page provenance future improvement. Next bounded Xberg chunk test; CAD/RAG/MCP stateful isolation remains gated. No repeated Office diagnostics.
+## Задание 11 — checkpoint, 2026-12-07
+- [x] [Xberg report 14](03_dynamic/14_XBERG_EXTRACTION_RESULTS_2026-12-04.md): операторский синтетический `POST /chunk` вернул HTTP 404. Фрагменты не получены, версия/маршруты не подтверждены этим выводом; прежние `/extract` результаты сохранены. Не повторять тот же вызов до сверки deployed route.
+- [ ] CAD/RAG/Data/MCP: фактические runtime функциональные результаты отсутствуют. Прямой WSL агента `Wsl/E_ACCESSDENIED` повторно наблюдался; нужен один ограниченный операторский read-only inventory. Запись в изолированное тестовое состояние и инференс — только после точного согласования E1-B по заданию 11.
+Все 40 Office операций, 16 Excel, 14 PPTX edit, 9 CAD и T01–T17 сохраняются; ConstructDrawingAI, Office и OCR испытания не повторялись.
