@@ -212,3 +212,6 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 - [ ] CAD Craft 9 runtime tools/list/schemas; RAG T12, Database/Dataset Analysis/Search/Shell T13, MCP T14: authorized read-only inventory pending. Не присваивать PASS на основе статических схем или готовности pod.
 - [ ] Stateful synthetic E1-B, local inference и Bionic E2E: existing isolated area, authenticated application interface, scope/writes/cleanup and separate owner consent pending. T17 gated. Прямой WSL агента вновь Wsl/E_ACCESSDENIED; операторский WSL ранее работал.
 Ранее подтверждённые 40 Office, 16 Excel edit, 14 PPTX edit, 9 CAD names и T01–T17, история испытаний и блокеры сохранены. Никаких изменений рабочих данных, исходников, контейнеров, настроек или модели в этом checkpoint.
+
+### Task 11 — local CAD Craft client result
+- [x] [Report 16](03_dynamic/16_RAG_CAD_DATA_MCP_EXECUTION_2026-12-07.md), commit 68644187127d5d252bb44b78c06e4e83e1026795: 1/1 Node VM test PASS, exit0, synthetic snapshot buffering/source filtering/error display. Pure client only; actual WASM, MCP tools/list/call, drawing, RAG and data runtime still NT/BLOCKED. Не повторять тест без изменений кода.
