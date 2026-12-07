@@ -107,3 +107,6 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 - [x] [Xberg report 14](03_dynamic/14_XBERG_EXTRACTION_RESULTS_2026-12-04.md): операторский синтетический `POST /chunk` вернул HTTP 404. Фрагменты не получены, версия/маршруты не подтверждены этим выводом; прежние `/extract` результаты сохранены. Не повторять тот же вызов до сверки deployed route.
 - [ ] CAD/RAG/Data/MCP: фактические runtime функциональные результаты отсутствуют. Прямой WSL агента `Wsl/E_ACCESSDENIED` повторно наблюдался; нужен один ограниченный операторский read-only inventory. Запись в изолированное тестовое состояние и инференс — только после точного согласования E1-B по заданию 11.
 Все 40 Office операций, 16 Excel, 14 PPTX edit, 9 CAD и T01–T17 сохраняются; ConstructDrawingAI, Office и OCR испытания не повторялись.
+
+### Task 11 — CAD Craft client execution
+- [x] [Report 16](03_dynamic/16_RAG_CAD_DATA_MCP_EXECUTION_2026-12-07.md), commit 68644187127d5d252bb44b78c06e4e83e1026795: local Node VM client loader test 1/1 PASS, exit0, no service call or persisted drawing. Nine MCP tools and RAG/Data runtime remain NT/BLOCKED. No WASM loader retest needed.
