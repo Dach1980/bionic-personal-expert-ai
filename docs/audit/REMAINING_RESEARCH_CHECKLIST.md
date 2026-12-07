@@ -207,3 +207,8 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 
 ### Task 10 — Xberg actual extraction
 - [x] [14 Xberg results](03_dynamic/14_XBERG_EXTRACTION_RESULTS_2026-12-04.md), commit 4fcb79781cf6c4a7bd802af10453155a54b95476: direct native PDF HTTP200 .806s, 7/7 checked tokens, 12/12 structured cells incl blank slope, page1 bbox. Raster HTTP200 5.949s, 5/7 tokens (all numeric), Cyrillic IDs/headers incorrect, tables empty: PARTIAL/FAIL structure. Both exits0. Not Bionic E2E. RAG client consumes content only; preserve table/page provenance future improvement. Next bounded Xberg chunk test; CAD/RAG/MCP stateful isolation remains gated. No repeated Office diagnostics.
+## Задание 11 — checkpoint 2026-12-07
+- [x] [14 Xberg](03_dynamic/14_XBERG_EXTRACTION_RESULTS_2026-12-04.md): ранее выполненный `POST /chunk` на synthetic text — HTTP 404, без возвращённых chunks. Exact deployed route/method/version NT; не считать глобальным отсутствием chunking и не повторять неизменённый URL. Direct `/extract` native PASS и raster PARTIAL/FAIL остаются.
+- [ ] CAD Craft 9 runtime tools/list/schemas; RAG T12, Database/Dataset Analysis/Search/Shell T13, MCP T14: authorized read-only inventory pending. Не присваивать PASS на основе статических схем или готовности pod.
+- [ ] Stateful synthetic E1-B, local inference и Bionic E2E: existing isolated area, authenticated application interface, scope/writes/cleanup and separate owner consent pending. T17 gated. Прямой WSL агента вновь Wsl/E_ACCESSDENIED; операторский WSL ранее работал.
+Ранее подтверждённые 40 Office, 16 Excel edit, 14 PPTX edit, 9 CAD names и T01–T17, история испытаний и блокеры сохранены. Никаких изменений рабочих данных, исходников, контейнеров, настроек или модели в этом checkpoint.
