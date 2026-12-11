@@ -110,3 +110,7 @@ All previous 40 Office,16 Excel,9 CAD,T01–T17 retained; no working changes.
 
 ### Task 11 — CAD Craft client execution
 - [x] [Report 16](03_dynamic/16_RAG_CAD_DATA_MCP_EXECUTION_2026-12-07.md), commit 68644187127d5d252bb44b78c06e4e83e1026795: local Node VM client loader test 1/1 PASS, exit0, no service call or persisted drawing. Nine MCP tools and RAG/Data runtime remain NT/BLOCKED. No WASM loader retest needed.
+
+
+### BIONIC-11A — local agent runtime inventory, 2026-12-11
+Operator report independently retrieved: https://github.com/Dach1980/dch-lm-agent/blob/7150daae398dae12ccf56b7183a04ef8e0148edf/docs/audit/reports/BIONIC-11A-922c38ef-2c22-4d17-afb1-2a2a0f05e841.md . DCH LM Agent 2.3.3 native mode executed one Bash inventory; Ubuntu 26.04.1, git/docker/kubectl/curl/python3 present. Local HEAD/status counts: Bionic 46b01dd7/1, PEA d2cc831/45, PEA Web 308a9f1/0. k3d pods exit0, 10/11 ready, cron Pending; services exit0, 15; CAD8080/RAG7703/Postgres5432/gateway8080 present; Xberg not discovered. Inventory PASS per operator report, not independently inspected terminal. No state changes reported. CAD tools/list/schema/call, T12–T14 still NT; E1-B isolated consent pending. Do not repeat inventory or WASM test; next authorized application-interface discovery, no bypass or writes.
