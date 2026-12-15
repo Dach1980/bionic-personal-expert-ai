@@ -1,0 +1,19 @@
+name: Bionic embedding failure contract
+on:
+  push:
+    branches: ['dot/bionic-functional-20261215']
+    paths:
+      - 'scripts/bionic-embedding-contract.mjs'
+      - '.github/workflows/dot-embedding-contract.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sql-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --experimental-sqlite scripts/bionic-embedding-contract.mjs
